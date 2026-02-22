@@ -1,0 +1,88 @@
+.cavinx-comgames {
+  --cavinx-comgames-cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cavinx-comgames-cols), minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cavinx-comgames__card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(12, 16, 28, 0.74));
+  box-shadow: 0 14px 28px rgba(5, 8, 18, 0.26);
+}
+
+.cavinx-comgames__media {
+  display: block;
+  aspect-ratio: 16/9;
+  background: rgba(8, 12, 22, 0.55);
+}
+
+.cavinx-comgames__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cavinx-comgames__body {
+  padding: 14px;
+}
+
+.cavinx-comgames__type {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f4f5ff;
+  background: rgba(151, 115, 188, 0.44);
+}
+
+.cavinx-comgames__title {
+  margin: 10px 0 8px;
+  color: #f0f3fb;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.cavinx-comgames__excerpt {
+  color: #c5cde0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cavinx-comgames__btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 142, 214, 0.6);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  background: linear-gradient(to bottom, rgba(177, 142, 214, 0.5), rgba(126, 89, 166, 0.58));
+}
+
+@media (max-width: 1024px) {
+  .cavinx-comgames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .cavinx-comgames {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cavinx-comgames__title {
+    font-size: 19px;
+  }
+}

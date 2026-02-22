@@ -1,0 +1,94 @@
+.cavinx-tournois {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cavinx-tournois__card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.06), rgba(12, 16, 28, 0.74));
+  box-shadow: 0 14px 28px rgba(5, 8, 18, 0.26);
+}
+
+.cavinx-tournois__media {
+  aspect-ratio: 16/9;
+  background: rgba(8, 11, 20, 0.65);
+}
+
+.cavinx-tournois__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cavinx-tournois__body {
+  padding: 14px;
+}
+
+.cavinx-tournois__title {
+  margin: 0 0 8px;
+  color: #eef2fb;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.cavinx-tournois__meta {
+  color: #c9d2e4;
+  font-size: 13px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.cavinx-tournois__excerpt {
+  margin-top: 10px;
+  color: #d9e0f1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cavinx-tournois__actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cavinx-tournois__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #edf1fa;
+  text-decoration: none;
+  font-weight: 700;
+  background: rgba(20, 25, 40, 0.64);
+}
+
+.cavinx-tournois__btn--primary {
+  border-color: rgba(177, 142, 214, 0.6);
+  background: linear-gradient(to bottom, rgba(177, 142, 214, 0.5), rgba(126, 89, 166, 0.58));
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .cavinx-tournois {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .cavinx-tournois {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cavinx-tournois__title {
+    font-size: 20px;
+  }
+}

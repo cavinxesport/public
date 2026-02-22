@@ -1,0 +1,93 @@
+.cavinx-content-tabs {
+  --cavinx-tab-text: #d8dce7;
+  --cavinx-tab-active: #ffffff;
+  --cavinx-tab-border: rgba(255, 255, 255, 0.18);
+  --cavinx-tab-accent: #9773bc;
+  --cavinx-tab-bg: rgba(14, 18, 31, 0.58);
+  --cavinx-tab-bg-active: rgba(151, 115, 188, 0.34);
+  --cavinx-tab-shadow: 0 12px 28px rgba(7, 10, 24, 0.24);
+}
+
+.cavinx-content-tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cavinx-content-tabs__tab {
+  appearance: none;
+  border: 1px solid var(--cavinx-tab-border);
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 9px 14px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.05) 54%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--cavinx-tab-text);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+
+.cavinx-content-tabs__tab:hover,
+.cavinx-content-tabs__tab[aria-selected="true"] {
+  color: var(--cavinx-tab-active);
+  border-color: rgba(177, 142, 214, 0.6);
+  background: linear-gradient(
+    to bottom,
+    rgba(177, 142, 214, 0.4) 0%,
+    var(--cavinx-tab-bg-active) 54%,
+    rgba(177, 142, 214, 0.32) 100%
+  );
+  transform: translateY(-1px);
+}
+
+.cavinx-content-tabs__panels {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 23, 39, 0.74) 0%,
+    rgba(11, 15, 27, 0.66) 100%
+  );
+  box-shadow: var(--cavinx-tab-shadow);
+  overflow: hidden;
+}
+
+.cavinx-content-tabs__panel {
+  padding: 18px;
+  animation: cavinxTabFade .2s ease;
+}
+
+.cavinx-content-tabs__panel[hidden] {
+  display: none !important;
+}
+
+@keyframes cavinxTabFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .cavinx-content-tabs__nav {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .cavinx-content-tabs__tab {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cavinx-content-tabs__panel {
+    padding: 14px;
+  }
+}

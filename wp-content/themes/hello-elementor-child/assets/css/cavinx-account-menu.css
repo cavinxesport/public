@@ -1,0 +1,265 @@
+.cavinx-account-menu {
+  --cam-text: #d7dbe5;
+  --cam-border: rgba(255, 255, 255, 0.18);
+  --cam-panel: rgba(17, 20, 34, 0.82);
+  --cam-panel-border: rgba(177, 142, 214, 0.28);
+  --cam-accent: rgba(177, 142, 214, 0.28);
+  --cam-shadow: 0 12px 28px rgba(8, 10, 21, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cavinx-account-menu__pill,
+.cavinx-account-menu__trigger {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--cam-border);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.05) 56%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--cam-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.cavinx-account-menu__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d9dce3 !important;
+  border-color: rgba(214, 219, 230, 0.38);
+  background: linear-gradient(
+    to bottom,
+    rgba(214, 219, 230, 0.32) 0%,
+    rgba(190, 197, 212, 0.18) 56%,
+    rgba(180, 187, 203, 0.24) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.cavinx-account-menu__pill:visited,
+.cavinx-account-menu__pill span {
+  color: #d9dce3 !important;
+}
+
+.cavinx-account-menu__icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  object-fit: contain;
+  flex: 0 0 18px;
+}
+
+.cavinx-account-menu__pill--merch .cavinx-account-menu__icon {
+  filter: brightness(0) invert(1);
+}
+
+.cavinx-account-menu__pill:hover,
+.cavinx-account-menu__trigger:hover,
+.cavinx-account-menu__trigger[aria-expanded="true"] {
+  color: #ffffff;
+  border-color: rgba(177, 142, 214, 0.52);
+  background: linear-gradient(
+    to bottom,
+    rgba(177, 142, 214, 0.32) 0%,
+    rgba(151, 115, 188, 0.2) 56%,
+    rgba(177, 142, 214, 0.28) 100%
+  );
+}
+
+.cavinx-account-menu__pill:hover {
+  color: #ffffff !important;
+  border-color: rgba(218, 224, 236, 0.6);
+  background: linear-gradient(
+    to bottom,
+    rgba(220, 225, 236, 0.38) 0%,
+    rgba(194, 201, 216, 0.24) 56%,
+    rgba(188, 195, 210, 0.3) 100%
+  );
+}
+
+.cavinx-account-menu__pill:hover span {
+  color: #ffffff !important;
+}
+
+.cavinx-account-menu__pill.cavinx-link-external > span:last-child::after {
+  content: "↗";
+  margin-left: 6px;
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.cavinx-account-menu__user {
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
+}
+
+.cavinx-account-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.cavinx-account-menu__avatarRing {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(177, 142, 214, 0.72);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.3), rgba(151, 115, 188, 0.22));
+  box-shadow:
+    0 0 0 2px rgba(151, 115, 188, 0.22),
+    0 0 14px rgba(151, 115, 188, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.cavinx-account-menu__avatar {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  max-width: none;
+  border-radius: 999px;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  border: 0;
+}
+
+.cavinx-account-menu__label {
+  font-size: clamp(14px, 1vw, 18px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cavinx-account-menu__chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.cavinx-account-menu__dropdown {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  min-width: 280px;
+  display: none;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--cam-panel-border);
+  background: var(--cam-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--cam-shadow);
+  z-index: 90;
+}
+
+/* Hover bridge: avoids losing dropdown when crossing from button to panel */
+.cavinx-account-menu__user::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
+
+.cavinx-account-menu__user.is-open .cavinx-account-menu__dropdown,
+.cavinx-account-menu__user:hover .cavinx-account-menu__dropdown,
+.cavinx-account-menu__user:focus-within .cavinx-account-menu__dropdown {
+  display: block;
+}
+
+.cavinx-account-menu__meta {
+  padding: 4px 6px 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cavinx-account-menu__metaTitle {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cavinx-account-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cavinx-account-menu__list li + li {
+  margin-top: 4px;
+}
+
+.cavinx-account-menu__list a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #e9ecf5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.cavinx-account-menu__list a:hover {
+  color: #fff;
+  border-color: rgba(177, 142, 214, 0.42);
+  background: var(--cam-accent);
+}
+
+.cavinx-account-menu__list a.is-danger {
+  color: #ffb7b7;
+}
+
+.cavinx-account-menu__list a.is-danger:hover {
+  color: #ffd4d4;
+  border-color: rgba(255, 120, 120, 0.42);
+  background: rgba(255, 106, 106, 0.15);
+}
+
+@media (max-width: 1366px) {
+  .cavinx-account-menu {
+    gap: 8px;
+  }
+
+  .cavinx-account-menu__pill,
+  .cavinx-account-menu__trigger {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cavinx-account-menu {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .cavinx-account-menu__dropdown {
+    right: 0;
+    left: auto;
+    min-width: 240px;
+  }
+}

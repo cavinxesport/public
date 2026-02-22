@@ -1,0 +1,65 @@
+.cavinx-sponsors {
+  --cavinx-sponsor-cols: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cavinx-sponsor-cols), minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cavinx-sponsors__card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.05), rgba(12,16,28,.72));
+}
+
+.cavinx-sponsors__logoWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 16, 28, 0.55);
+  padding: 10px;
+  text-decoration: none;
+}
+
+.cavinx-sponsors__logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cavinx-sponsors__placeholder {
+  color: #d3daea;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cavinx-sponsors__title {
+  margin: 10px 0 6px;
+  color: #eef2fb;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.cavinx-sponsors__meta {
+  color: #c4cde0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .cavinx-sponsors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .cavinx-sponsors {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

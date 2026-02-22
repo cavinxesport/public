@@ -1,0 +1,652 @@
+.cavinx-auth-portal {
+  --cavinx-auth-bg: none;
+  --cavinx-auth-border: rgba(183, 145, 228, 0.35);
+  --cavinx-auth-card: rgba(8, 11, 21, 0.72);
+  position: relative;
+  min-height: min(82vh, 900px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(1100px 520px at 20% -5%, rgba(184, 90, 205, 0.22), transparent 65%),
+    radial-gradient(900px 520px at 100% 0%, rgba(55, 176, 245, 0.18), transparent 68%),
+    linear-gradient(180deg, rgba(7, 10, 18, 0.6), rgba(7, 10, 18, 0.86)),
+    var(--cavinx-auth-bg);
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.cavinx-auth-portal__fx .blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(14px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: cavinxAuthFloat 14s ease-in-out infinite;
+}
+
+.cavinx-auth-portal__fx .b1 {
+  width: 260px;
+  height: 260px;
+  left: -80px;
+  top: -70px;
+  background: radial-gradient(circle at 30% 30%, rgba(223, 144, 255, 0.6), rgba(88, 44, 128, 0));
+}
+
+.cavinx-auth-portal__fx .b2 {
+  width: 300px;
+  height: 300px;
+  right: -120px;
+  top: 20%;
+  background: radial-gradient(circle at 70% 50%, rgba(82, 183, 255, 0.52), rgba(11, 73, 128, 0));
+  animation-delay: -4s;
+}
+
+.cavinx-auth-portal__fx .b3 {
+  width: 240px;
+  height: 240px;
+  left: 15%;
+  bottom: -120px;
+  background: radial-gradient(circle at 40% 55%, rgba(191, 90, 130, 0.55), rgba(92, 33, 56, 0));
+  animation-delay: -8s;
+}
+
+.cavinx-auth-portal__card {
+  position: relative;
+  width: min(560px, 100%);
+  border: 1px solid var(--cavinx-auth-border);
+  border-radius: 16px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.08), var(--cavinx-auth-card));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  padding: clamp(18px, 3vw, 24px);
+  z-index: 1;
+}
+
+.cavinx-auth-portal__card h2 {
+  margin: 0 0 6px;
+  color: #c8a1f1;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.05;
+}
+
+.cavinx-auth-portal__card p {
+  margin: 0 0 14px;
+  color: #d5dced;
+  font-size: 16px;
+}
+
+.cavinx-auth-portal .nsl-container {
+  margin-bottom: 12px;
+}
+
+.cavinx-auth-portal .login-username,
+.cavinx-auth-portal .login-password {
+  margin: 0 0 10px;
+}
+
+.cavinx-auth-portal label {
+  color: #dfe4f3;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cavinx-auth-portal input[type="text"],
+.cavinx-auth-portal input[type="password"] {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(8, 12, 22, 0.72);
+  color: #eff2fb;
+  padding: 0 12px;
+}
+
+.cavinx-auth-portal input[type="submit"] {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 143, 214, 0.6);
+  background: linear-gradient(180deg, rgba(176, 143, 214, 0.58), rgba(142, 107, 181, 0.35));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cavinx-auth-portal .login-submit {
+  margin: 12px 0 0;
+}
+
+.cavinx-auth-portal .login-remember {
+  margin-top: 10px;
+}
+
+/* Social block now comes from embedded login_form_bottom (icons under form) */
+.cavinx-auth-portal__social:empty {
+  display: none !important;
+}
+
+.cavinx-auth-portal__links {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cavinx-auth-portal__links a {
+  color: #d4b2f6;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cavinx-auth-portal__already {
+  text-align: center;
+  padding: 12px;
+}
+
+.cavinx-auth-portal__already a {
+  color: #caa3f0;
+  font-weight: 700;
+}
+
+.cavinx-auth-portal__footer {
+  margin-top: 10px;
+  color: #aeb8ce;
+  font-size: 13px;
+}
+
+:root {
+  --cavinx-auth-viewport-h: 100vh;
+  --cavinx-auth-adminbar-offset: 0px;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --cavinx-auth-viewport-h: 100svh;
+  }
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --cavinx-auth-viewport-h: 100dvh;
+  }
+}
+
+body.admin-bar {
+  --cavinx-auth-adminbar-offset: 32px;
+}
+
+body.cavinx-auth-login-page {
+  overflow-x: clip;
+}
+
+body.cavinx-auth-login-page #content,
+body.cavinx-auth-login-page #primary,
+body.cavinx-auth-login-page .content-area,
+body.cavinx-auth-login-page .site-content,
+body.cavinx-auth-login-page .site-content > .container,
+body.cavinx-auth-login-page .site-content .container,
+body.cavinx-auth-login-page .site-main > .container,
+body.cavinx-auth-login-page main.site-main,
+body.cavinx-auth-login-page article.page,
+body.cavinx-auth-login-page .entry-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body.cavinx-auth-login-page .entry-header,
+body.cavinx-auth-login-page .page-header,
+body.cavinx-auth-login-page .entry-title {
+  display: none !important;
+}
+
+/* Security page: hide theme/global Elementor header wrappers */
+body.cavinx-auth-login-page header.elementor.elementor-location-header,
+body.cavinx-auth-login-page .elementor-location-header,
+body.cavinx-auth-login-page .elementor.elementor-10230.elementor-location-header {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Explicit section reported in sign-in page inspector */
+body.cavinx-auth-login-page .elementor-top-section.elementor-element-5747ffe,
+body.cavinx-auth-login-page .elementor-section.elementor-element-5747ffe {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+body.cavinx-auth-login-page .cavinx-auth-scene,
+body.cavinx-auth-login-page .cavinx-auth-native-scene {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-radius: 0;
+}
+
+@supports (width: 100dvw) {
+  body.cavinx-auth-login-page .cavinx-auth-scene,
+  body.cavinx-auth-login-page .cavinx-auth-native-scene {
+    width: 100dvw;
+    max-width: 100dvw;
+    margin-left: calc(50% - 50dvw);
+    margin-right: calc(50% - 50dvw);
+  }
+}
+
+body.cavinx-auth-login-page .elementor-widget-slider_revolution:not(:last-child) {
+  margin-block-end: 0 !important;
+}
+
+body.cavinx-auth-login-page .elementor-widget-slider_revolution,
+body.cavinx-auth-login-page .elementor-widget-slider_revolution > .elementor-widget-container,
+body.cavinx-auth-login-page .elementor-widget-slider_revolution .rev_slider_wrapper,
+body.cavinx-auth-login-page .elementor-widget-slider_revolution rs-module-wrap,
+body.cavinx-auth-login-page .elementor-widget-slider_revolution rs-module {
+  height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset)) !important;
+  min-height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset)) !important;
+}
+
+.cavinx-auth-scene {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset));
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.cavinx-auth-scene__slider {
+  position: relative;
+  z-index: 1;
+  min-height: inherit;
+}
+
+.cavinx-auth-scene__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 34px);
+  pointer-events: none;
+}
+
+.cavinx-auth-scene .cavinx-auth-portal {
+  width: min(560px, 100%);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.cavinx-auth-scene .cavinx-auth-portal__fx {
+  display: none;
+}
+
+.cavinx-auth-scene .cavinx-auth-portal__card {
+  margin: 0 auto;
+}
+
+.cavinx-auth-scene .rev_slider_wrapper,
+.cavinx-auth-scene rs-module-wrap,
+.cavinx-auth-scene rs-module {
+  min-height: inherit !important;
+}
+
+.cavinx-auth-native-scene {
+  --cavinx-native-bg: none;
+  --cavinx-native-bg-color: #0b1022;
+  --cavinx-native-bg-color-rgb: 11,16,34;
+  --cavinx-layout-offset-top: 0px;
+  --cavinx-layout-offset-right: 0px;
+  --cavinx-layout-offset-bottom: 0px;
+  --cavinx-layout-offset-left: 0px;
+  --cavinx-layout-z-index: 0;
+  position: relative;
+  min-height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset));
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-radius: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+.cavinx-auth-native-scene--fullscreen {
+  position: fixed;
+  inset:
+    calc(var(--cavinx-auth-adminbar-offset) + var(--cavinx-layout-offset-top))
+    var(--cavinx-layout-offset-right)
+    var(--cavinx-layout-offset-bottom)
+    var(--cavinx-layout-offset-left);
+  width: auto !important;
+  max-width: none !important;
+  height: auto;
+  min-height: 0;
+  margin: 0 !important;
+  border-radius: 0;
+  z-index: var(--cavinx-layout-z-index);
+}
+
+@supports (width: 100dvw) {
+  .cavinx-auth-scene {
+    width: 100dvw;
+    max-width: 100dvw;
+    margin-left: calc(50% - 50dvw);
+    margin-right: calc(50% - 50dvw);
+  }
+
+  .cavinx-auth-native-scene {
+    width: 100dvw;
+    max-width: 100dvw;
+    margin-left: calc(50% - 50dvw);
+    margin-right: calc(50% - 50dvw);
+  }
+
+  .cavinx-auth-native-scene--fullscreen {
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+.cavinx-auth-native-scene__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(1100px 520px at 20% -5%, rgba(184, 90, 205, 0.08), transparent 65%),
+    radial-gradient(900px 520px at 100% 0%, rgba(55, 176, 245, 0.08), transparent 68%),
+    linear-gradient(180deg, rgba(var(--cavinx-native-bg-color-rgb), 0.24), rgba(var(--cavinx-native-bg-color-rgb), 0.4)),
+    linear-gradient(180deg, rgba(7, 10, 18, 0.08), rgba(7, 10, 18, 0.16)),
+    var(--cavinx-native-bg),
+    linear-gradient(180deg, var(--cavinx-native-bg-color), var(--cavinx-native-bg-color));
+  background-size: cover;
+  background-position: center;
+}
+
+.cavinx-auth-native-scene__layers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cavinx-auth-native-layer {
+  position: absolute;
+  left: var(--cavinx-layer-x);
+  top: var(--cavinx-layer-y);
+  transform: translate(-50%, -50%);
+  width: var(--cavinx-layer-w);
+  aspect-ratio: 1;
+  z-index: var(--cavinx-layer-z);
+  pointer-events: none;
+  --cavinx-anim-distance: 18%;
+  --cavinx-anim-from-x: 0%;
+  --cavinx-anim-from-y: 0%;
+  --cavinx-anim-from-scale: 1;
+  --cavinx-anim-from-rotate: 0deg;
+  --cavinx-anim-from-opacity: 0;
+  --cavinx-anim-from-blur: 0px;
+  --cavinx-anim-speed-multiplier: 1;
+  --cavinx-anim-duration-safe: calc(var(--cavinx-anim-duration, 800ms) * var(--cavinx-anim-speed-multiplier));
+  animation: cavinxAuthLayerIn var(--cavinx-anim-duration-safe) var(--cavinx-anim-easing, ease-in-out) var(--cavinx-anim-delay, 0ms) both;
+}
+
+.cavinx-auth-native-layer__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cavinx-layer-image) center/contain no-repeat;
+  opacity: var(--cavinx-layer-opacity);
+  animation: cavinxAuthLayerDrift var(--cavinx-layer-duration) ease-in-out infinite;
+  animation-delay: var(--cavinx-layer-start, 0s);
+}
+
+.cavinx-auth-native-layer--no-float .cavinx-auth-native-layer__inner {
+  animation: none;
+}
+
+.cavinx-auth-native-layer--speed-slow {
+  --cavinx-anim-speed-multiplier: 1.6;
+}
+
+.cavinx-auth-native-layer--speed-normal {
+  --cavinx-anim-speed-multiplier: 1;
+}
+
+.cavinx-auth-native-layer--speed-fast {
+  --cavinx-anim-speed-multiplier: 0.62;
+}
+
+.cavinx-auth-native-layer--direction-t {
+  --cavinx-anim-from-y: calc(-1 * var(--cavinx-anim-distance));
+}
+
+.cavinx-auth-native-layer--direction-b {
+  --cavinx-anim-from-y: var(--cavinx-anim-distance);
+}
+
+.cavinx-auth-native-layer--direction-l {
+  --cavinx-anim-from-x: calc(-1 * var(--cavinx-anim-distance));
+}
+
+.cavinx-auth-native-layer--direction-r {
+  --cavinx-anim-from-x: var(--cavinx-anim-distance);
+}
+
+.cavinx-auth-native-layer--direction-tl {
+  --cavinx-anim-from-x: calc(-1 * var(--cavinx-anim-distance));
+  --cavinx-anim-from-y: calc(-1 * var(--cavinx-anim-distance));
+}
+
+.cavinx-auth-native-layer--direction-tr {
+  --cavinx-anim-from-x: var(--cavinx-anim-distance);
+  --cavinx-anim-from-y: calc(-1 * var(--cavinx-anim-distance));
+}
+
+.cavinx-auth-native-layer--direction-bl {
+  --cavinx-anim-from-x: calc(-1 * var(--cavinx-anim-distance));
+  --cavinx-anim-from-y: var(--cavinx-anim-distance);
+}
+
+.cavinx-auth-native-layer--direction-br {
+  --cavinx-anim-from-x: var(--cavinx-anim-distance);
+  --cavinx-anim-from-y: var(--cavinx-anim-distance);
+}
+
+.cavinx-auth-native-layer--effect-slide {
+  --cavinx-anim-from-opacity: 1;
+}
+
+.cavinx-auth-native-layer--effect-fade {
+  --cavinx-anim-from-opacity: 0;
+}
+
+.cavinx-auth-native-layer--effect-zoom {
+  --cavinx-anim-from-opacity: 0;
+  --cavinx-anim-from-scale: 0.78;
+}
+
+.cavinx-auth-native-layer--effect-rotate {
+  --cavinx-anim-from-opacity: 0;
+  --cavinx-anim-from-rotate: -18deg;
+}
+
+.cavinx-auth-native-layer--effect-blur {
+  --cavinx-anim-from-opacity: 0;
+  --cavinx-anim-from-blur: 14px;
+}
+
+.cavinx-auth-native-layer--effect-bounce {
+  --cavinx-anim-from-opacity: 0;
+  --cavinx-anim-from-scale: 0.86;
+  animation-name: cavinxAuthLayerInBounce;
+}
+
+.cavinx-auth-native-scene__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  padding: clamp(20px, 4vw, 34px);
+  pointer-events: none;
+}
+
+.cavinx-auth-native-scene--align-left .cavinx-auth-native-scene__overlay {
+  place-items: center start;
+}
+
+.cavinx-auth-native-scene--align-center .cavinx-auth-native-scene__overlay {
+  place-items: center;
+}
+
+.cavinx-auth-native-scene--align-right .cavinx-auth-native-scene__overlay {
+  place-items: center end;
+}
+
+.cavinx-auth-native-scene .cavinx-auth-portal {
+  width: min(560px, 100%);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.cavinx-auth-native-scene .cavinx-auth-portal__fx {
+  display: none;
+}
+
+.cavinx-auth-native-scene .cavinx-auth-portal__card {
+  margin: 0;
+}
+
+@keyframes cavinxAuthFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.05);
+  }
+}
+
+@media (max-width: 767px) {
+  .cavinx-auth-portal {
+    min-height: auto;
+  }
+
+  .cavinx-auth-scene__overlay {
+    position: static;
+    padding: 12px 0 0;
+    display: block;
+  }
+
+  .cavinx-auth-scene .cavinx-auth-portal {
+    width: 100%;
+  }
+
+  .cavinx-auth-scene {
+    min-height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset));
+  }
+
+  .cavinx-auth-native-scene {
+    min-height: calc(var(--cavinx-auth-viewport-h) - var(--cavinx-auth-adminbar-offset));
+  }
+
+  .cavinx-auth-native-scene__overlay {
+    position: static;
+    padding: 12px 0 0;
+    display: block;
+  }
+
+  .cavinx-auth-native-scene .cavinx-auth-portal {
+    width: 100%;
+  }
+
+  .cavinx-auth-native-layer {
+    width: clamp(180px, 48vw, var(--cavinx-layer-w));
+  }
+}
+
+@media (max-width: 782px) {
+  body.admin-bar {
+    --cavinx-auth-adminbar-offset: 46px;
+  }
+}
+
+@keyframes cavinxAuthLayerDrift {
+  0%,
+  100% {
+    transform: translate(calc(-50% - var(--cavinx-layer-range)), -50%);
+  }
+  50% {
+    transform: translate(calc(-50% + var(--cavinx-layer-range)), -50%);
+  }
+}
+
+@keyframes cavinxAuthLayerIn {
+  0% {
+    opacity: var(--cavinx-anim-from-opacity);
+    filter: blur(var(--cavinx-anim-from-blur));
+    transform: translate(
+      calc(-50% + var(--cavinx-anim-from-x)),
+      calc(-50% + var(--cavinx-anim-from-y))
+    ) scale(var(--cavinx-anim-from-scale)) rotate(var(--cavinx-anim-from-rotate));
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes cavinxAuthLayerInBounce {
+  0% {
+    opacity: var(--cavinx-anim-from-opacity);
+    filter: blur(var(--cavinx-anim-from-blur));
+    transform: translate(
+      calc(-50% + var(--cavinx-anim-from-x)),
+      calc(-50% + var(--cavinx-anim-from-y))
+    ) scale(var(--cavinx-anim-from-scale)) rotate(var(--cavinx-anim-from-rotate));
+  }
+  56% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate(-50%, -50%) scale(1.08) rotate(0deg);
+  }
+  78% {
+    transform: translate(-50%, -50%) scale(0.965) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}

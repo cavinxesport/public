@@ -10,6 +10,12 @@
 !/wp-content/themes/
 !/wp-content/mu-plugins/
 
+# Ignore everything inside wp-content by default, then re-allow only needed paths
+/wp-content/*
+!/wp-content/plugins/
+!/wp-content/themes/
+!/wp-content/mu-plugins/
+
 # Plugins: keep only custom Cavinx plugins
 /wp-content/plugins/*
 !/wp-content/plugins/cavinx*/
@@ -25,6 +31,12 @@
 # Keep all MU plugins
 !/wp-content/mu-plugins/**
 
+# MU plugins: keep only custom Cavinx MU plugins
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/cavinx*.php
+!/wp-content/mu-plugins/cavinx*/
+!/wp-content/mu-plugins/cavinx*/**
+
 # Ignore generated/runtime files
 /wp-content/cache/
 /wp-content/upgrade/
@@ -32,6 +44,7 @@
 /wp-content/ai1wm-backups/
 /wp-content/wflogs/
 /wp-content/debug.log
+/wp-content/debug.log.*
 
 # Ignore local dependencies/builds inside tracked plugins/themes
 **/node_modules/

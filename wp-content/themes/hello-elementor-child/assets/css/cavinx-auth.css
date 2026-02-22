@@ -1,0 +1,137 @@
+.cavinx-auth-layout {
+  --cavinx-auth-hero: none;
+  max-width: 520px;
+  margin: 0 auto;
+  display: block;
+  align-items: stretch;
+}
+
+.cavinx-auth-layout__visual {
+  display: none;
+}
+
+.cavinx-auth {
+  max-width: none;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(15, 19, 33, 0.82) 48%,
+    rgba(9, 13, 24, 0.9) 100%
+  );
+  box-shadow: 0 14px 30px rgba(4, 7, 18, 0.28);
+}
+
+.cavinx-auth__head {
+  margin-bottom: 12px;
+}
+
+.cavinx-auth__head h2 {
+  margin: 0 0 6px;
+  color: #f3f6fc;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.08;
+}
+
+.cavinx-auth__head p {
+  margin: 0;
+  color: #cfd5e4;
+  font-size: 14px;
+}
+
+.cavinx-auth .nsl-container {
+  margin-bottom: 14px;
+}
+
+.cavinx-auth__form {
+  display: grid;
+  gap: 12px;
+}
+
+.cavinx-auth__form label {
+  display: grid;
+  gap: 6px;
+  color: #d8ddea;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cavinx-auth__form input[type="text"],
+.cavinx-auth__form input[type="email"],
+.cavinx-auth__form input[type="password"] {
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 14, 26, 0.75);
+  color: #ecf0f8;
+  padding: 0 12px;
+}
+
+.cavinx-auth__form button {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(177, 142, 214, 0.56);
+  background: linear-gradient(
+    to bottom,
+    rgba(177, 142, 214, 0.52) 0%,
+    rgba(151, 115, 188, 0.34) 55%,
+    rgba(177, 142, 214, 0.5) 100%
+  );
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cavinx-auth__check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.cavinx-auth__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cavinx-auth__links a,
+.cavinx-auth__linkbtn {
+  color: #cfaef0;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cavinx-auth__alert {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cavinx-auth__alert--error {
+  color: #ffd7d7;
+  background: rgba(145, 25, 25, 0.25);
+  border-color: rgba(255, 133, 133, 0.4);
+}
+
+.cavinx-auth__alert--ok {
+  color: #d6ffe5;
+  background: rgba(23, 122, 75, 0.22);
+  border-color: rgba(124, 232, 178, 0.42);
+}
+
+.cavinx-auth--notice {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .cavinx-auth-layout {
+    max-width: 100%;
+  }
+}
