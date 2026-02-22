@@ -1,0 +1,47 @@
+# Ignore everything by default
+/*
+
+# Keep repository config
+!/.gitignore
+
+# Keep WordPress content roots
+!/wp-content/
+!/wp-content/plugins/
+!/wp-content/themes/
+!/wp-content/mu-plugins/
+
+# Plugins: keep only custom Cavinx plugins
+/wp-content/plugins/*
+!/wp-content/plugins/cavinx*/
+!/wp-content/plugins/cavinx*/**
+
+# Themes: keep child themes and custom Cavinx themes
+/wp-content/themes/*
+!/wp-content/themes/*child*/
+!/wp-content/themes/*child*/**
+!/wp-content/themes/cavinx*/
+!/wp-content/themes/cavinx*/**
+
+# Keep all MU plugins
+!/wp-content/mu-plugins/**
+
+# Ignore generated/runtime files
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backups/
+/wp-content/ai1wm-backups/
+/wp-content/wflogs/
+/wp-content/debug.log
+
+# Ignore local dependencies/builds inside tracked plugins/themes
+**/node_modules/
+**/vendor/
+**/.cache/
+**/dist/
+**/build/
+
+# Editor/OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
